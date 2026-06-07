@@ -1,77 +1,51 @@
-# 🦁 Creating a Zoo — Java OOP Project
+# Zoo Management System
 
-A console-based Java application that models a zoo using core Object-Oriented Programming principles: inheritance, interfaces, method overriding, and encapsulation.
+A console-based Java OOP project that models zoo animals with inheritance, interfaces, method overriding, and encapsulation. Users interact with a menu-driven program to choose an animal, set its properties, display details, and trigger movement or eating behavior.
 
----
+## Project Status
 
-## 📋 Project Overview
+This is a Java learning project focused on object-oriented programming fundamentals. It is best presented as a coursework/practice project rather than a production application.
 
-This project demonstrates how to design a class hierarchy for a zoo management system. Users interact with a menu-driven interface to select an animal, set its properties, display its details, and trigger its behaviours (eating and movement).
+## Class and Interface Structure
 
----
-
-## 🏗️ Class & Interface Structure
-
-```
+```text
 Animal (abstract)
-├── implements Eat
-├── Tiger
-│   ├── extends Animal
-│   └── implements Eat, Walk
-├── Dolphin
-│   ├── extends Animal
-│   └── implements Eat, Swim
-└── Penguin
-    ├── extends Animal
-    └── implements Eat, Walk, Swim
+|-- Tiger extends Animal, implements Eat and Walk
+|-- Dolphin extends Animal, implements Eat and Swim
+`-- Penguin extends Animal, implements Eat, Walk, and Swim
 
 Interfaces
-├── Eat       → eatingFood(), eatingCompleted()
-├── Walk      → walking()
-└── Swim      → swimming()
+|-- Eat: eatingFood(), eatingCompleted()
+|-- Walk: walking()
+`-- Swim: swimming()
 ```
 
----
-
-## 🐾 Animals
+## Animals
 
 ### Tiger
-| Property | Type |
-|---|---|
-| numberOfStripes | int |
-| speed | int |
-| soundLevelOfRoar | int |
 
-- Walks on land → implements `Walk`
-- Eats meat → overrides `eatingFood()` and implements `eatingCompleted()`
+- Properties: `numberOfStripes`, `speed`, `soundLevelOfRoar`
+- Walks on land through the `Walk` interface
+- Eats meat through overridden eating behavior
 
 ### Dolphin
-| Property | Type |
-|---|---|
-| color | String |
-| swimmingSpeed | int |
 
-- Swims in water → implements `Swim`
-- Eats fish → overrides `eatingFood()` and implements `eatingCompleted()`
+- Properties: `color`, `swimmingSpeed`
+- Swims through the `Swim` interface
+- Eats fish through overridden eating behavior
 
 ### Penguin
-| Property | Type |
-|---|---|
-| isSwimming | boolean |
-| walkSpeed | int |
-| swimSpeed | int |
 
-- Can both walk and swim → implements `Walk` and `Swim`
-- The `isSwimming` flag determines which movement method is called at runtime
-- Eats fish → overrides `eatingFood()` and implements `eatingCompleted()`
+- Properties: `isSwimming`, `walkSpeed`, `swimSpeed`
+- Can walk and swim
+- Uses `isSwimming` to choose movement behavior at runtime
+- Eats fish through overridden eating behavior
 
----
+## Menu System
 
-## 🖥️ Menu System
+On launch, the program displays a zoo animal choice menu:
 
-On launch, the user is presented with the **Zoo Animal Choice Menu**:
-
-```
+```text
 ******* ZOO ANIMAL choice menu ******
 1. Tiger
 2. Dolphin
@@ -79,52 +53,51 @@ On launch, the user is presented with the **Zoo Animal Choice Menu**:
 Enter choice of animal:
 ```
 
-After selecting an animal, the **Animal Details Menu** appears:
+After selecting an animal, the details menu allows the user to set properties, display properties, show movement, or show eating behavior.
 
-```
-******* ANIMAL details menu for: Tiger ******
-1. Set properties
-2. Display properties
-3. Display movement
-4. Display eating
-Enter choice (1-4):
-```
+## Project Structure
 
-The user can continue interacting with the selected animal or return to the main menu.
-
----
-
-## 📁 File Structure
-
-```
-├── Animal.java       # Abstract base class with shared properties
-├── Tiger.java        # Land animal — walks and eats
-├── Dolphin.java      # Water animal — swims and eats
-├── Penguin.java      # Dual animal — walks, swims, and eats
-├── Eat.java          # Interface: eatingFood(), eatingCompleted()
-├── Walk.java         # Interface: walking()
-├── Swim.java         # Interface: swimming()
-└── Main.java         # Entry point with menu system
+```text
+.
+|-- src/
+|   |-- Animal.java
+|   |-- Tiger.java
+|   |-- Dolphin.java
+|   |-- Penguin.java
+|   |-- Eat.java
+|   |-- Walk.java
+|   |-- Swim.java
+|   `-- Main.java
+`-- README.md
 ```
 
----
+## How to Run
 
-## ▶️ How to Run
+Using a Java IDE:
 
-1. Clone or download the project files.
-2. Open the project in **IntelliJ IDEA** (or any Java IDE).
-3. Compile all `.java` files.
-4. Run `Main.java`.
-5. Follow the on-screen menu prompts.
+1. Open the project folder.
+2. Compile all files in `src/`.
+3. Run `Main.java`.
+4. Follow the terminal prompts.
 
-**Requirements:** Java 8 or higher.
+Using the command line:
 
----
+```bash
+cd zoo-management-system
+javac src/*.java
+java -cp src Main
+```
 
-## 💡 Key OOP Concepts Demonstrated
+Requirements: Java 8 or higher.
 
-- **Inheritance** — `Tiger`, `Dolphin`, and `Penguin` all extend the abstract `Animal` class, reusing shared properties (`name`, `age`, `weight`, `height`) and behaviour.
-- **Interfaces** — `Eat`, `Walk`, and `Swim` define contracts that animal classes implement, allowing flexible and consistent behaviour across different types.
-- **Method Overriding** — Each animal provides its own implementation of `eatingFood()`, `walking()`, and/or `swimming()` to reflect realistic behaviour.
-- **Encapsulation** — All properties are declared `private` and accessed via `public` getters and setters.
-- **Polymorphism** — The `animalDetailsManipulationMenu()` method accepts an `Animal` reference, working with any subclass at runtime.
+## OOP Concepts Demonstrated
+
+- Inheritance through animal subclasses
+- Interfaces for eating, walking, and swimming behavior
+- Method overriding for animal-specific behavior
+- Encapsulation with private fields and getters/setters
+- Polymorphism through methods that operate on `Animal` references
+
+## License
+
+No license file has been added yet.
