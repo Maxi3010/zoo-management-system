@@ -1,5 +1,7 @@
 # 🦁 Creating a Zoo — Java OOP Project
 
+**English** · [Deutsch](README.de.md)
+
 A console-based Java application that models a zoo using core Object-Oriented Programming principles: inheritance, interfaces, method overriding, and encapsulation.
 
 ---
